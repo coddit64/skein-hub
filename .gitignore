@@ -1,0 +1,17 @@
+.worktrees/
+node_modules/
+dist/
+coverage/
+*.db
+*.db-shm
+*.db-wal
+*.db.bak-*
+*.pre-restore
+*.log
+*.tsbuildinfo
+.DS_Store
+Thumbs.db
+.env
+.env.*
+!.env.example
+dist-hub-bundle/

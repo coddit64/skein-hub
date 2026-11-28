@@ -1,0 +1,38 @@
+{
+  "name": "@skein/hub",
+  "version": "0.4.0",
+  "private": true,
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    },
+    "./src/*": "./src/*"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "serve": "tsx src/bin/skein-hub.ts serve"
+  },
+  "dependencies": {
+    "@fastify/cookie": "^11.0.2",
+    "@fastify/static": "^8.0.3",
+    "@fastify/websocket": "^11.0.1",
+    "@skein/shared": "*",
+    "argon2": "^0.41.1",
+    "better-sqlite3": "^11.7.0",
+    "commander": "^12.1.0",
+    "disposable-email-domains-js": "^2.3.0",
+    "drizzle-orm": "^0.38.3",
+    "fastify": "^5.2.1",
+    "ulid": "^2.3.0",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.12",
+    "ws": "^8.18.0"
+  }
+}

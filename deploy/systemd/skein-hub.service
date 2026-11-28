@@ -1,0 +1,21 @@
+[Unit]
+Description=Skein hub
+After=network.target
+
+[Service]
+Type=simple
+User=skein
+Group=skein
+EnvironmentFile=/etc/skein/hub.env
+ExecStart=/usr/local/bin/skein-hub serve
+WorkingDirectory=/var/lib/skein
+StateDirectory=skein
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+ProtectSystem=strict
+PrivateTmp=true
+ReadWritePaths=/var/lib/skein
+
+[Install]
+WantedBy=multi-user.target

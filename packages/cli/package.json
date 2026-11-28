@@ -1,0 +1,29 @@
+{
+  "name": "@skein/cli",
+  "version": "0.4.0",
+  "private": true,
+  "type": "module",
+  "main": "src/bin.ts",
+  "types": "src/bin.ts",
+  "exports": {
+    ".": {
+      "types": "./src/bin.ts",
+      "default": "./src/bin.ts"
+    },
+    "./src/*": "./src/*"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "dev": "tsx src/bin.ts"
+  },
+  "dependencies": {
+    "@skein/shared": "*",
+    "commander": "^12.1.0",
+    "jsonc-parser": "^3.3.1",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@skein/hub": "*"
+  }
+}

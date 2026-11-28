@@ -1,0 +1,6 @@
+# Cloudflare Tunnel: no inbound ports; the hub binds 127.0.0.1.
+tunnel: <TUNNEL_TOKEN>
+ingress:
+  - hostname: hub.example.com
+    service: http://127.0.0.1:8080
+  - service: http_status:404
