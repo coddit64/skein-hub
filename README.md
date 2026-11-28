@@ -129,7 +129,7 @@ or from a prebuilt, architecture-specific bundle (see `docs/DEPLOY.md`):
 
 ```bash
 curl -fsSL https://your-host/install-hub.sh | sudo bash -s -- \
-  --bundle https://your-host/skein-hub-0.4.0-linux-x64.tar.gz \
+  --bundle https://your-host/skein-hub-0.5.0-linux-x64.tar.gz \
   --public-url https://hub.example.com
 ```
 
@@ -137,14 +137,14 @@ curl -fsSL https://your-host/install-hub.sh | sudo bash -s -- \
 
 ```bash
 curl -fsSL https://hub.example.com/install.sh | bash -s --
-# approve the code it prints in the portal; the service is installed automatically
+# enter the code it prints under Devices (admin required); the service is installed automatically
 
 skein setup        # detect Claude Code / opencode / pi, choose defaults
 ```
 
 The installer served by the hub already points at that hub, so no flags are needed. It starts the
-device login automatically (you still approve the code in the portal), then installs the daemon
-service once login succeeds. Use `--no-login` or `--no-service` for scripted installs, or
+device login automatically (a platform or tenant admin enters the code under **Devices**), then
+installs the daemon service once login succeeds. Use `--no-login` or `--no-service` for scripted installs, or
 `--code ABCD-1234` / `skein login --code` for a join code.
 
 On Linux it adds `~/.local/bin` to PATH in `~/.profile` and `~/.bashrc`; on macOS it uses
@@ -172,6 +172,9 @@ Full walkthrough: [docs/DEPLOY.md](docs/DEPLOY.md).
   registered project paths. Sessions are signed, CSRF-checked, rate-limited, optional TOTP.
 - **Hosts are revocable.** Revoking a token closes the socket immediately and cancels its tasks;
   rotation invalidates the old token.
+- **Device joins are admin-approved and code-based.** The host prints a one-time code; a platform
+  or tenant admin enters it under **Devices**. There is no cross-tenant pending list, and host
+  tokens are stored hashed.
 - **Everything is audited.** Joins, key grants, tasks, approvals, fan-out, policy changes.
 - **No telemetry by default.** The optional control-plane client is disabled unless
   `SKEIN_CONTROL_PLANE_URL` is set, and then sends only instance id, version, seat count and host

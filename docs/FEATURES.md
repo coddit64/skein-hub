@@ -37,13 +37,13 @@ Run the installer on the host (the hub URL is baked in):
 
 ```bash
 curl -fsSL https://hub.example.com/install.sh | bash -s --
-# approve the code it prints under Devices; the service starts automatically
+# enter the code it prints under Devices; the service starts automatically
 skein setup
 ```
 
 The installer starts the device authorization automatically: it prints the portal URL, a one-time
-code, and the host fingerprint, then waits. Approve it under **Devices** (or generate a join code
-in **Fleet → Add host** and use `skein login --code ABCD-1234` for scripted installs). The
+code, and the host fingerprint, then waits. Enter the code under **Devices** (or generate a join
+code in **Fleet → Add host** and use `skein login --code ABCD-1234` for scripted installs). The
 installer verifies checksums, installs into `~/.local`, adds `~/.local/bin` to PATH in the shell
 startup files, writes the hub hint, logs in, and installs the service (`--no-login`,
 `--no-service` and `--no-path` opt out). `skein setup` detects agents; the service is a systemd
@@ -188,7 +188,7 @@ systemd unit. Usage:
 
 ```bash
 curl -fsSL https://your-host/install-hub.sh | sudo bash -s -- \
-  --bundle https://your-host/skein-hub-0.4.0-linux-x64.tar.gz \
+  --bundle https://your-host/skein-hub-0.5.0-linux-x64.tar.gz \
   --public-url https://hub.example.com
 ```
 

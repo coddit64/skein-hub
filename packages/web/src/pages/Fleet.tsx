@@ -167,7 +167,7 @@ export function Fleet() {
         {hosts.length === 0 ? (
           <Empty
             icon={<ServerOff size={18} aria-hidden="true" />}
-            hint="Run the install command above, then `skein login` and approve it on the Devices page."
+            hint="Run the install command above, then `skein login` and enter its code under Devices."
           >
             No hosts yet. Add one to get started.
           </Empty>

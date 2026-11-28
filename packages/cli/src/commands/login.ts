@@ -85,7 +85,7 @@ export async function runLogin(opts: {
     interval: number;
   };
 
-  console.log('Approve this host in the Skein portal:');
+  console.log('Ask a Skein admin to approve this host in the portal:');
   console.log(`  ${start.verificationUrl}`);
   console.log(`  code: ${start.userCode}`);
   console.log(`  fingerprint: ${fingerprint}`);

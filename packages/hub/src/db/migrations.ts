@@ -321,4 +321,10 @@ export const MIGRATIONS: string[] = [
   `
   ALTER TABLE hosts ADD COLUMN skein_version TEXT;
   `,
+  `
+  DELETE FROM device_sessions;
+  ALTER TABLE device_sessions ADD COLUMN token_issued INTEGER NOT NULL DEFAULT 0;
+  CREATE UNIQUE INDEX device_pending_user_code ON device_sessions (user_code) WHERE status = 'pending';
+  CREATE INDEX device_sessions_expiry ON device_sessions (expires_at);
+  `,
 ];

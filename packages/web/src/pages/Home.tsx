@@ -8,7 +8,6 @@ import {
   KeyRound,
   ListTodo,
   MessageCircleQuestion,
-  MonitorSmartphone,
   Plus,
   ScrollText,
   Server,
@@ -17,7 +16,6 @@ import {
 import {
   getApprovals,
   getAudit,
-  getDevices,
   getHosts,
   getProviderKeys,
   getQuestions,
@@ -26,7 +24,6 @@ import {
   type Approval,
   type HostSummary,
   type OpenQuestion,
-  type PendingDevice,
   type ProviderKey,
   type TaskRow,
   type UsageSummary,
@@ -44,7 +41,6 @@ type Data = {
   tasks: TaskRow[];
   questions: OpenQuestion[];
   approvals: Approval[];
-  devices: PendingDevice[];
   keys: ProviderKey[];
   audit: AuditEntry[];
 };
@@ -104,17 +100,15 @@ export function Home() {
       getTasks(),
       getQuestions(),
       getApprovals(),
-      getDevices(),
       getProviderKeys(),
       getAudit(),
     ])
-      .then(([hosts, tasks, questions, approvals, devices, keys, audit]) => {
+      .then(([hosts, tasks, questions, approvals, keys, audit]) => {
         setData({
           hosts,
           tasks: tasks.tasks,
           questions: questions.questions,
           approvals: approvals.approvals,
-          devices: devices.devices,
           keys: keys.keys,
           audit: audit.entries,
         });
@@ -158,13 +152,6 @@ export function Home() {
       label: 'Delegation approvals',
       detail: 'Cross-host requests waiting for a decision',
       count: data.approvals.length,
-    },
-    {
-      to: '/device',
-      icon: MonitorSmartphone,
-      label: 'Devices to approve',
-      detail: 'Hosts waiting to join the fleet',
-      count: data.devices.length,
     },
     {
       to: '/keys',
@@ -318,7 +305,7 @@ export function Home() {
           {visibleHosts.length === 0 ? (
             <Empty
               icon={<Server size={18} aria-hidden="true" />}
-              hint="Run the install command above, then `skein login` and approve it under Devices."
+              hint="Run the install command above, then `skein login` and enter its code under Devices."
             >
               No hosts joined yet.
             </Empty>

@@ -611,19 +611,6 @@ export const cancelAccountDeletion = (token: string) =>
     body: JSON.stringify({ token }),
   });
 
-export type PendingDevice = {
-  user_code: string;
-  name: string;
-  hostname: string;
-  os: string;
-  arch: string;
-  created_at: string;
-  expires_at: string;
-  fingerprint: string;
-};
-
-export const getDevices = () => api<{ devices: PendingDevice[] }>('/device/pending');
-
 export const approveDevice = (userCode: string) =>
   api(`/device/${encodeURIComponent(userCode)}/approve`, { method: 'POST' });
 

@@ -1,47 +1,38 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import {
-  approveDevice,
-  denyDevice,
-  getDevices,
-  type PendingDevice,
-} from '../api';
-import { Check, Cpu, Fingerprint, Laptop, Monitor, MonitorSmartphone, X } from 'lucide-react';
-import { Empty, PageHeader, Panel } from '../components';
+import { Check, MonitorSmartphone, X } from 'lucide-react';
+import { approveDevice, denyDevice } from '../api';
+import { PageHeader, Panel } from '../components';
 
 export function Devices() {
-  const [devices, setDevices] = useState<PendingDevice[]>([]);
   const [params] = useSearchParams();
-  const highlight = params.get('code') ?? '';
+  const [code, setCode] = useState(params.get('code') ?? '');
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
+  const [busy, setBusy] = useState(false);
 
-  async function load() {
-    try {
-      setDevices((await getDevices()).devices);
-    } catch {
-      setError('Could not load pending devices');
+  async function decide(action: 'approve' | 'deny') {
+    const value = code.trim();
+    if (!value) {
+      setError('Enter the code printed by `skein login`.');
+      return;
     }
-  }
-
-  useEffect(() => {
-    void load();
-  }, []);
-
-  async function decide(code: string, action: 'approve' | 'deny') {
     setError('');
     setMessage('');
+    setBusy(true);
     try {
       if (action === 'approve') {
-        await approveDevice(code);
-        setMessage(`Approved ${code}`);
+        await approveDevice(value);
+        setMessage(`Approved ${value}`);
       } else {
-        await denyDevice(code);
-        setMessage(`Denied ${code}`);
+        await denyDevice(value);
+        setMessage(`Denied ${value}`);
       }
-      await load();
+      setCode('');
     } catch {
-      setError('Could not record the decision');
+      setError(action === 'approve' ? 'Could not approve that code' : 'Could not deny that code');
+    } finally {
+      setBusy(false);
     }
   }
 
@@ -49,68 +40,35 @@ export function Devices() {
     <main>
       <PageHeader
         title="Devices"
-        subtitle="Approve hosts that ran skein login. Compare the fingerprint with the one printed in the terminal."
+        subtitle="Run `skein login` on a host, then enter the one-time code it prints. Compare the fingerprint in the terminal before you approve."
       />
-      {highlight ? <p className="banner">Waiting for code: {highlight}</p> : null}
       {error ? <p role="alert">{error}</p> : null}
       {message ? <p role="status">{message}</p> : null}
-      <Panel
-        title="Pending"
-        icon={<MonitorSmartphone size={15} aria-hidden="true" />}
-        action={<span>{devices.length}</span>}
-      >
-        {devices.length === 0 ? (
-          <Empty icon={<Laptop size={18} aria-hidden="true" />} hint="Run `skein login` on a host; its code appears here until approved.">
-            No pending devices.
-          </Empty>
-        ) : (
-          <ul className="devices">
-            {devices.map((device) => (
-              <li
-                key={device.user_code}
-                className={device.user_code === highlight ? 'highlight' : ''}
-              >
-                <strong>
-                  {device.name} <span className="code">({device.user_code})</span>
-                </strong>
-                <p className="meta">
-                  {device.hostname} ·{' '}
-                  <span className="inline-icon">
-                    <Monitor size={12} aria-hidden="true" />
-                    {device.os}
-                  </span>
-                  <span className="inline-icon">
-                    <Cpu size={12} aria-hidden="true" />
-                    {device.arch}
-                  </span>{' '}
-                  ·{' '}
-                  <span className="inline-icon">
-                    <Fingerprint size={12} aria-hidden="true" />
-                    <code>{device.fingerprint}</code>
-                  </span>
-                </p>
-                <div className="row-actions">
-                  <button
-                    type="button"
-                    className="primary"
-                    onClick={() => void decide(device.user_code, 'approve')}
-                  >
-                    <Check size={14} aria-hidden="true" />
-                    Approve
-                  </button>
-                  <button
-                    type="button"
-                    className="danger"
-                    onClick={() => void decide(device.user_code, 'deny')}
-                  >
-                    <X size={14} aria-hidden="true" />
-                    Deny
-                  </button>
-                </div>
-              </li>
-            ))}
-          </ul>
-        )}
+      <Panel title="Approve a host" icon={<MonitorSmartphone size={15} aria-hidden="true" />}>
+        <p className="muted">
+          Codes are single-use and expire after 15 minutes. Only platform or tenant admins can
+          approve a host.
+        </p>
+        <label htmlFor="device-code">Device code</label>
+        <input
+          id="device-code"
+          name="device-code"
+          value={code}
+          onChange={(event) => setCode(event.target.value)}
+          placeholder="ABCD-EFGH-JKLM"
+          autoComplete="off"
+          spellCheck={false}
+        />
+        <div className="row-actions">
+          <button type="button" className="primary" disabled={busy} onClick={() => void decide('approve')}>
+            <Check size={14} aria-hidden="true" />
+            Approve
+          </button>
+          <button type="button" className="danger" disabled={busy} onClick={() => void decide('deny')}>
+            <X size={14} aria-hidden="true" />
+            Deny
+          </button>
+        </div>
       </Panel>
     </main>
   );

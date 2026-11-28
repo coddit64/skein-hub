@@ -63,7 +63,7 @@ Build a bundle on the target architecture with `npm run build:hub-bundle`, host
 
 ```bash
 curl -fsSL https://your-host/install-hub.sh | sudo bash -s -- \
-  --bundle https://your-host/skein-hub-0.4.0-linux-x64.tar.gz \
+  --bundle https://your-host/skein-hub-0.5.0-linux-x64.tar.gz \
   --public-url https://hub.example.com
 ```
 
@@ -118,7 +118,7 @@ DMARC TXT record such as `_dmarc.example.com`
 
 ```bash
 curl -fsSL https://hub.example.com/install.sh | bash -s --
-# approve the code it prints under Devices; the service is installed automatically
+# enter the code it prints under Devices (admin required); the service is installed automatically
 skein setup        # offers to install any missing agent CLIs
 ```
 

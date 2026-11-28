@@ -31,6 +31,20 @@ export function requireUser(app: FastifyInstance) {
   };
 }
 
+export function requireTenantAdmin(app: FastifyInstance) {
+  const userGuard = requireUser(app);
+  return async (req: FastifyRequest, reply: FastifyReply): Promise<void> => {
+    await userGuard(req, reply);
+    if (reply.sent) return;
+    const row = app.sqlite
+      .prepare('SELECT platform_admin, tenant_admin FROM users WHERE id = ?')
+      .get(req.user!.id) as { platform_admin: number; tenant_admin: number } | undefined;
+    if (!row || (row.platform_admin !== 1 && row.tenant_admin !== 1)) {
+      await reply.code(403).send({ error: 'tenant admin required' });
+    }
+  };
+}
+
 const LoginBody = z.object({
   email: z.string().trim().toLowerCase().email(),
   password: z.string().min(1),

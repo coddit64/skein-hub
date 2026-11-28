@@ -146,7 +146,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
       navGroups.map((group) => ({
         ...group,
         links: group.links.filter(
-          (link) => (link.to !== '/mcp' && link.to !== '/skills') || canManageMcp,
+          (link) =>
+            (link.to !== '/mcp' && link.to !== '/skills' && link.to !== '/device') || canManageMcp,
         ),
       })),
     [canManageMcp],

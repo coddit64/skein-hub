@@ -26,6 +26,7 @@ import { registerSettingsRoutes } from './routes/settings.js';
 import { registerContextRoutes } from './routes/context.js';
 import { registerLicenseRoutes } from './routes/license.js';
 import { registerDeviceRoutes } from './routes/device.js';
+import { cleanupDeviceSessions } from './services/device.js';
 import { registerToolchainRoutes } from './routes/toolchains.js';
 import { registerAccountRoutes } from './routes/account.js';
 import { registerAdminRoutes } from './routes/admin.js';
@@ -205,6 +206,7 @@ export async function buildApp(
       expireKeys(sqlite);
       expireArtifacts(sqlite, cfg);
       purgeDeletedTenants(sqlite, cfg);
+      cleanupDeviceSessions(sqlite);
     } catch {
       // retry on the next tick
     }

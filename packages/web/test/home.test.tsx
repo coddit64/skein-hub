@@ -47,7 +47,6 @@ describe('home dashboard', () => {
         });
       }
       if (url.endsWith('/approvals')) return Response.json({ approvals: [] });
-      if (url.includes('/device/pending')) return Response.json({ devices: [] });
       if (url.endsWith('/provider-keys')) {
         return Response.json({
           keys: [{ id: 'k1', provider: 'openrouter', label: 'prod', fingerprint: 'abc', grants: [{ hostId: 'h1', state: 'applied' }] }],

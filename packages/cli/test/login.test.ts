@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { existsSync, mkdtempSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -37,18 +37,21 @@ describe('skein login / logout', () => {
     const { app, hubUrl, cookie } = await hub();
     const homeDir = mkdtempSync(join(tmpdir(), 'home-'));
 
-    const pending = runLogin({ hubUrl, name: 'cli-host', pollMs: 50, homeDir });
+    const logs: string[] = [];
+    const logSpy = vi.spyOn(console, 'log').mockImplementation((...args: unknown[]) => {
+      logs.push(args.map(String).join(' '));
+    });
+    const pending = runLogin({ hubUrl, name: 'cli-host', pollMs: 100, homeDir });
 
     let userCode = '';
-    for (let i = 0; i < 50 && !userCode; i++) {
-      const res = await app.inject({
-        method: 'GET',
-        url: '/api/v1/device/pending',
-        headers: { cookie },
-      });
-      const devices = res.json().devices as { name: string; user_code: string }[];
-      userCode = devices.find((d) => d.name === 'cli-host')?.user_code ?? '';
-      if (!userCode) await sleep(50);
+    try {
+      for (let i = 0; i < 100 && !userCode; i++) {
+        const line = logs.find((entry) => entry.includes('code: '));
+        userCode = line?.split('code: ')[1]?.trim() ?? '';
+        if (!userCode) await sleep(20);
+      }
+    } finally {
+      logSpy.mockRestore();
     }
     expect(userCode).toBeTruthy();
 

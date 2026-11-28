@@ -2,7 +2,7 @@
 # One-line hub install from a prebuilt, architecture-specific bundle.
 #
 # curl -fsSL https://example.com/install-hub.sh | sudo bash -s -- \
-#   --bundle https://example.com/skein-hub-0.3.3-linux-x64.tar.gz \
+#   --bundle https://example.com/skein-hub-0.5.0-linux-x64.tar.gz \
 #   --public-url https://hub.example.com
 set -euo pipefail
 

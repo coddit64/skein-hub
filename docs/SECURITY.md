@@ -53,6 +53,19 @@ keys; a periodic sweep revokes expired grants and emits `key.revoke` so the daem
 - Rotating a token invalidates the old token immediately.
 - Only outbound TLS is required; no inbound ports.
 
+## Device login
+
+- `skein login` starts a device authorization; the daemon prints a one-time user code and a
+  verification URL. The hub stores only the SHA-256 hash of the code.
+- Approval requires a platform or tenant admin. There is no global pending list: the admin enters
+  the code from the host terminal on **Devices**, so one tenant cannot discover another tenant's
+  pending devices.
+- The user code is a bearer capability during its 15-minute window; treat it as a secret.
+- Codes are single-use and rate-limited. Expired sessions and abandoned approvals are swept,
+  including the placeholder host row.
+- The host token is generated on the first poll after approval and stored only as a hash. An
+  approved-but-never-polled session therefore contains no usable plaintext token.
+
 ## Portal
 
 - Passwords are hashed with Argon2id; login attempts are rate-limited (bounded maps).
